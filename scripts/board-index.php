@@ -14,7 +14,8 @@ $report .= "| Код | История | Выпуск | Ведёт | SP | WSJF | 
 while (($row = fgetcsv($input, 0, ',', '"', '')) !== false) {
     $s = array_combine($header, $row);
     $id = $s['id'];
-    $url = 'https://github.com/redbabyeye/mini-crm/issues?q=is%3Aissue+in%3Atitle+'.rawurlencode($id);
+    $number = (int) substr($id, 2);
+    $url = 'https://github.com/redbabyeye/mini-crm/issues/'.$number;
     $wsjf = str_replace('.', ',', $s['wsjf']);
     $dep = $s['depends_on'] ?: '—';
     $report .= "| [$id]($url) | {$s['title']} | {$s['release']} | {$s['owner']} | {$s['sp']} | $wsjf | $dep |\n";
