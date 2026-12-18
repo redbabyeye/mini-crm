@@ -1,0 +1,10 @@
+{
+    "weeks": 7,
+    "hours_per_week_each": 6,
+    "focus": 0.75,
+    "hours_per_sp": 2,
+    "example_deadline": "Конец 12-й учебной недели",
+    "work_days": 5,
+    "seed": 42,
+    "runs": 10000
+}

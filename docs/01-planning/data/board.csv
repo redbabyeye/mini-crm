@@ -1,0 +1,17 @@
+id,title,release,owner,reviewer,sp,wsjf,depends_on,must
+US01,"Карточка клиента",MVP,redbabyeye,KotZaglot,3,11.33,,1
+US02,"Новая сделка",MVP,KotZaglot,redbabyeye,5,6.8,US01,1
+US03,"Этапы воронки",MVP,redbabyeye,KotZaglot,5,5.8,US02,1
+US04,"Следующее действие",MVP,KotZaglot,redbabyeye,3,7,US02,1
+US05,"Заметки о контакте",MVP,redbabyeye,KotZaglot,3,5.33,US01,0
+US06,"Поиск клиента",MVP,redbabyeye,KotZaglot,3,6,US01,0
+US07,"Продажи за период",MVP,KotZaglot,redbabyeye,5,5.2,US03,1
+US08,"Правка контактов",MVP,KotZaglot,redbabyeye,3,4.67,US01,0
+US09,"Фильтр просрочек",Later,KotZaglot,redbabyeye,2,5,US04,0
+US10,"Причина проигрыша",Later,redbabyeye,KotZaglot,3,3.33,US03,0
+US11,"Выгрузка продаж",Later,KotZaglot,redbabyeye,5,2.2,US07,0
+US12,"Смена ответственного",Later,redbabyeye,KotZaglot,5,2.6,US02,0
+US13,"Импорт клиентов",Later,KotZaglot,redbabyeye,8,2,US01,0
+US14,"Напоминание на сегодня",Later,redbabyeye,KotZaglot,5,2.2,US04,0
+US15,"Конверсия закрытых сделок",Later,KotZaglot,redbabyeye,5,2,US07,0
+US16,"Метка клиента",Later,redbabyeye,KotZaglot,3,2,US01,0
