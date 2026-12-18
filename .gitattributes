@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.csv text eol=lf
+*.svg text eol=lf
+*.png binary
+*.pdf binary
+docs/01-planning/results/** linguist-generated=true
+docs/01-planning/figures/** linguist-generated=true
