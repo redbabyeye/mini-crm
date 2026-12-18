@@ -26,6 +26,13 @@
 | 1.6 | [Процесс, WIP и критерии готовности](docs/01-planning/process.md), [рабочее соглашение](docs/01-planning/team-agreement.md) |
 | Защита | [Краткий план выступления и ответы](docs/01-planning/defense.md) |
 
+## Взаимная проверка
+
+| Ведёт | Проверяет | Задачи |
+|---|---|---|
+| redbabyeye | KotZaglot | [№17 · Видение и карта](https://github.com/redbabyeye/mini-crm/issues/17), [№19 · Сетевой график и процесс](https://github.com/redbabyeye/mini-crm/issues/19) |
+| KotZaglot | redbabyeye | [№18 · Бэклог и расчёты](https://github.com/redbabyeye/mini-crm/issues/18), [№20 · Доска и сдача](https://github.com/redbabyeye/mini-crm/issues/20) |
+
 ## Командная работа
 
 [Инструкция для пары](docs/01-planning/github.md) · [Таблица полей для доски](docs/01-planning/data/board.csv) · [Повтор расчётов](docs/01-planning/reproduce.md).
