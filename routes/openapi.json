@@ -163,7 +163,22 @@
           "401": {
             "description": "Нужна авторизация"
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "stage",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "new",
+                "negotiation",
+                "won",
+                "lost"
+              ]
+            }
+          }
+        ]
       },
       "post": {
         "summary": "Создать сделку. Укажите ID созданного клиента",
@@ -244,6 +259,73 @@
             }
           }
         ]
+      }
+    },
+    "/api/deals/{id}/stage": {
+      "patch": {
+        "summary": "Изменить этап",
+        "security": [
+          {
+            "manager": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Новый этап"
+          },
+          "401": {
+            "description": "Нужна авторизация"
+          },
+          "404": {
+            "description": "Сделка не найдена"
+          },
+          "409": {
+            "description": "Обновите карточку"
+          },
+          "422": {
+            "description": "Недопустимый переход"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "stage",
+                  "version"
+                ],
+                "properties": {
+                  "stage": {
+                    "type": "string",
+                    "example": "negotiation",
+                    "enum": [
+                      "negotiation",
+                      "won",
+                      "lost"
+                    ]
+                  },
+                  "version": {
+                    "type": "integer",
+                    "example": 1
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   },

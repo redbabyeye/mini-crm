@@ -7,9 +7,11 @@ use Illuminate\Support\Facades\DB;
 
 class DealController
 {
-    public function index()
+    public function index(Request $request)
     {
-        return DB::table('deals')->orderByDesc('id')->paginate(50);
+        $data = $request->validate(['stage' => 'sometimes|required|in:new,negotiation,won,lost']);
+
+        return DB::table('deals')->where($data)->orderByDesc('id')->paginate(50);
     }
 
     public function show(int $id)

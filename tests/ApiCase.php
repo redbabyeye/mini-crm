@@ -35,6 +35,13 @@ abstract class ApiCase extends TestCase
         return $this->kernel->handle($request);
     }
 
+    protected function deal(): object
+    {
+        $client = $this->api('POST', 'clients', $this->client())->getData();
+
+        return $this->api('POST', 'deals', ['client_id' => $client->id, 'title' => 'Каталог', 'amount' => 46000])->getData();
+    }
+
     protected function client(): array
     {
         return ['company' => 'Сосна', 'name' => 'Катя', 'email' => 'mail@example.org'];
