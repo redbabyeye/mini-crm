@@ -16,6 +16,8 @@ services:
   app:
     build: .
     environment:
+      ANNA_PASSWORD: ${ANNA_PASSWORD:-demo-anna}
+      IVAN_PASSWORD: ${IVAN_PASSWORD:-demo-ivan}
       APP_KEY: ${APP_KEY:-}
       DB_CONNECTION: pgsql
       DB_HOST: db

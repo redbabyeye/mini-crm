@@ -57,7 +57,9 @@ jobs:
       - name: Lint and format
         run: |
           git ls-files -z -- '*.php' artisan | xargs -0 -n1 php -l
-          vendor/bin/pint --test src tests bootstrap/app.php bootstrap/providers.php public/index.php routes artisan
+          vendor/bin/pint --test src tests database bootstrap/app.php bootstrap/providers.php public/index.php routes artisan
+      - name: Migrate test database
+        run: php artisan migrate --force
       - name: PHPUnit
         run: vendor/bin/phpunit tests --fail-on-risky --fail-on-empty-test-suite --fail-on-skipped
 
