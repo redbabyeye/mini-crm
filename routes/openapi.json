@@ -147,6 +147,104 @@
           }
         ]
       }
+    },
+    "/api/deals": {
+      "get": {
+        "summary": "Список сделок",
+        "security": [
+          {
+            "manager": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сделки"
+          },
+          "401": {
+            "description": "Нужна авторизация"
+          }
+        }
+      },
+      "post": {
+        "summary": "Создать сделку. Укажите ID созданного клиента",
+        "security": [
+          {
+            "manager": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Новая сделка"
+          },
+          "401": {
+            "description": "Нужна авторизация"
+          },
+          "422": {
+            "description": "Ошибка полей"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "client_id",
+                  "title",
+                  "amount"
+                ],
+                "properties": {
+                  "client_id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "title": {
+                    "type": "string",
+                    "example": "Каталог"
+                  },
+                  "amount": {
+                    "type": "integer",
+                    "example": 46000
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/deals/{id}": {
+      "get": {
+        "summary": "Сделка и текущая версия",
+        "security": [
+          {
+            "manager": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сделка"
+          },
+          "401": {
+            "description": "Нужна авторизация"
+          },
+          "404": {
+            "description": "Нет сделки"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
     }
   },
   "components": {
