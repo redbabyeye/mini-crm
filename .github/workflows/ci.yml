@@ -60,5 +60,12 @@ jobs:
           vendor/bin/pint --test src tests bootstrap/app.php bootstrap/providers.php public/index.php routes artisan
       - name: PHPUnit
         run: vendor/bin/phpunit tests --fail-on-risky --fail-on-empty-test-suite --fail-on-skipped
+      - uses: docker/setup-buildx-action@v4
       - name: Docker build
-        run: docker build -t mini-crm:ci .
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          tags: mini-crm:ci
+          load: true
+          cache-from: type=gha,scope=mini-crm
+          cache-to: type=gha,scope=mini-crm,mode=max
