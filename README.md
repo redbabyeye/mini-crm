@@ -1,6 +1,6 @@
 # Mini CRM для малого бизнеса
 
-Лабораторная работа № 1. Проектирование процесса и планирование продукта.
+ЛР1 и ЛР2. Планирование и каркас сервиса.
 
 **Дисциплина** — «Методы оптимизации в разработке программных решений».
 
@@ -8,7 +8,25 @@
 
 **Участники** — [redbabyeye](https://github.com/redbabyeye) и [KotZaglot](https://github.com/KotZaglot).
 
-Небольшая дизайн-студия ведёт клиентов, сделки, дела и договорённости в одном месте. Владелец видит сумму выигранных заказов за выбранный период. Планируемый стек — PHP 8.3 для сервера и шаблонов интерфейса, MySQL 8.4, PDO и REST API.
+Небольшая дизайн-студия ведёт клиентов, сделки, дела и договорённости в одном месте. Владелец видит сумму выигранных заказов за выбранный период. Сервер использует PHP 8.4 и Laravel 13, данные хранятся в PostgreSQL 17.
+
+## Запуск
+
+В корне проекта выполните `docker compose up`. Для пересборки после изменений используйте `docker compose up --build`.
+
+Откройте [Swagger UI](http://localhost:8080/docs), выберите GET /api/health и нажмите **Try it out → Execute**. Приложение выполняет SELECT 1. При доступной базе ответ будет `200 {"status":"ok"}`, при ошибке подключения — `503 {"status":"unavailable"}`. [Схема OpenAPI](http://localhost:8080/openapi.json) и файлы Swagger загружаются локально. Пока доступна только проверка соединения.
+
+HTTP-сервер PHP предназначен для локальной разработки. Если порт занят, задайте APP_PORT в .env. Для постоянного ключа Laravel укажите APP_KEY в .env, иначе при старте генерируется временный ключ. Пароль DB_PASSWORD меняйте до первого создания тома. PostgreSQL доступен внутри сети Compose по адресу db:5432. Команда `docker compose down` остановит сервис и сохранит данные в томе pgdata.
+
+[Ветки и ревью](docs/02-pipeline/branching.md) · [Исходники API](src/) · [Тесты](tests/)
+
+Для запуска тестов установите зависимости командой `composer install` на PHP 8.4 с pdo_pgsql, запустите Compose и выполните из корня проекта:
+
+```sh
+docker compose run --rm --no-deps -v ./vendor:/app/vendor:ro -v ./tests:/app/tests:ro app php vendor/bin/phpunit tests --do-not-cache-result
+```
+
+## Планирование
 
 **[Итоги расчёта](docs/01-planning/summary.md)** · [Задачи](https://github.com/redbabyeye/mini-crm/issues) · [Доска задач](docs/01-planning/board.md) · [GitHub Projects](https://github.com/redbabyeye/mini-crm/projects) · [Проверка изменений](https://github.com/redbabyeye/mini-crm/pulls)
 

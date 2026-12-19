@@ -1,0 +1,13 @@
+*
+!artisan
+!composer.json
+!bootstrap/
+!docker/
+!public/
+!routes/
+!src/
+!database/
+!config/
+bootstrap/cache/*
+**/.env*
+!composer.lock
