@@ -1,0 +1,18 @@
+{
+    "name": "redbabyeye/mini-crm",
+    "type": "project",
+    "license": "proprietary",
+    "description": "Mini CRM API",
+    "require": {
+        "php": "^8.4",
+        "ext-pdo_pgsql": "*",
+        "laravel/framework": "^13.0",
+        "swagger-api/swagger-ui": "^5.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.24",
+        "phpunit/phpunit": "^12.0"
+    },
+    "autoload": {"psr-4": {"App\\": "src/"}},
+    "config": {"sort-packages": true, "preferred-install": "dist"}
+}
