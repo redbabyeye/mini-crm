@@ -41,6 +41,15 @@ jobs:
           extensions: pdo_pgsql, mbstring, dom, zip
           coverage: none
           tools: composer:v2
+      - name: Composer cache directory
+        id: composer
+        run: echo "path=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+      - name: Cache Composer
+        uses: actions/cache@v5
+        with:
+          path: ${{ steps.composer.outputs.path }}
+          key: composer-linux-php84-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-linux-php84-
       - name: Dependencies
         run: |
           composer validate --strict
