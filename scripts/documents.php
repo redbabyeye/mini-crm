@@ -111,12 +111,24 @@ $onlyGreedy=array_diff($greedy,$mvp);
 $onlyOptimal=array_diff($mvp,$greedy);
 $diffText=$delta===0?'При этой ёмкости жадный порядок достиг максимальной ценности. При другой границе совпадение не гарантировано.'
 :'Точное решение даёт прирост '.$delta.' по сумме CoD ('.f(100*$delta/$gval).' %). Жадный вариант оставляет в релизе '.implode(', ',$onlyGreedy).', точный выбирает '.implode(', ',$onlyOptimal).'.';
-if ($model && $cap===31) {
-    $diffText.=' У фильтра просрочек US09 отношение 10/2 = 5, у правки контактов US08 оно равно 14/3 ≈ 4,67. После US06 и US05 остаётся 4 SP. Фильтр занимает 2 SP и оставляет ещё 2, которых недостаточно для правки. Выбор US08 сразу даёт 14 баллов вместо 10.';
+if ($onlyGreedy && $onlyOptimal) {
+    $shared = array_intersect($greedy, $mvp);
+    $left = $cap - total($shared, 'sp');
+    $spent = total($onlyGreedy, 'sp');
+    $needed = total($onlyOptimal, 'sp');
+    $diffText .= " После общих историй остаётся $left SP. Жадный вариант расходует из них $spent SP"
+        ." и получает ".total($onlyGreedy, 'cod')." баллов ценности. Точный вариант расходует $needed SP"
+        ." и получает ".total($onlyOptimal, 'cod').".";
 }
 $core=implode(', ',$base);
 $depText=implode(', ',$constraints);
-$less=$small?'Вне релиза остаются '.(implode(', ',array_diff($mvp,$small))?:'те же истории').'.':'Минимальный набор не помещается. Нужно сократить обязательный объём.';
+$less='Минимальный набор не помещается. Нужно сократить обязательный объём.';
+if ($small) {
+    $removed = array_diff($mvp, $small);
+    $added = array_diff($small, $mvp);
+    $less = $removed ? 'Из исходного MVP исключены '.implode(', ', $removed).'.' : 'Все исходные истории MVP сохранены.';
+    if ($added) $less .= ' Взамен добавлены '.implode(', ', $added).'.';
+}
 $capacity=f(2*$deadline/$cfg['hours_per_sp']);
 $reduced=f(.8*$cap);
 $raw=f(2*$deadline);
