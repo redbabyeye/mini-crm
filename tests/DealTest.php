@@ -26,6 +26,6 @@ final class DealTest extends ApiCase
             $r = $this->api('POST', 'deals', ['client_id' => $client->id, 'title' => 'Каталог', 'amount' => $amount]);
             $this->assertSame(422, $r->getStatusCode());
         }
-        $this->assertSame(0, $this->api('GET','deals')->getData()->total);
+        $this->assertSame(0, $this->api('GET', 'deals')->getData()->total);
     }
 }
