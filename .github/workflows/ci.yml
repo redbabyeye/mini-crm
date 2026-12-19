@@ -1,0 +1,55 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: mini_crm_test
+          POSTGRES_USER: mini_crm
+          POSTGRES_PASSWORD: ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mini_crm -d mini_crm_test"
+          --health-interval 3s --health-timeout 3s --health-retries 15
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: mini_crm_test
+      DB_USERNAME: mini_crm
+      DB_PASSWORD: ci-only
+      CACHE_STORE: array
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, mbstring, dom, zip
+          coverage: none
+          tools: composer:v2
+      - name: Dependencies
+        run: |
+          composer validate --strict
+          composer install --prefer-dist --no-interaction --no-progress
+      - name: Lint and format
+        run: |
+          git ls-files -z -- '*.php' artisan | xargs -0 -n1 php -l
+          vendor/bin/pint --test src tests bootstrap/app.php bootstrap/providers.php public/index.php routes artisan
+      - name: PHPUnit
+        run: vendor/bin/phpunit tests --fail-on-risky --fail-on-empty-test-suite --fail-on-skipped
+      - name: Docker build
+        run: docker build -t mini-crm:ci .
