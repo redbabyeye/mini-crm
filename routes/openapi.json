@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Mini CRM",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "paths": {
     "/api/health": {
@@ -45,6 +45,115 @@
             }
           }
         }
+      }
+    },
+    "/api/clients": {
+      "get": {
+        "summary": "Список клиентов",
+        "security": [
+          {
+            "manager": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Клиенты"
+          },
+          "401": {
+            "description": "Нужна авторизация"
+          }
+        }
+      },
+      "post": {
+        "summary": "Добавить клиента",
+        "security": [
+          {
+            "manager": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Существующий клиент, ссылка в Location"
+          },
+          "201": {
+            "description": "Создан"
+          },
+          "401": {
+            "description": "Нужна авторизация"
+          },
+          "422": {
+            "description": "Ошибка полей"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "name",
+                  "email"
+                ],
+                "properties": {
+                  "company": {
+                    "type": "string",
+                    "example": "Сосна"
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "Катя"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "mail@example.org"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/clients/{id}": {
+      "get": {
+        "summary": "Карточка клиента",
+        "security": [
+          {
+            "manager": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Клиент"
+          },
+          "401": {
+            "description": "Нужна авторизация"
+          },
+          "404": {
+            "description": "Нет клиента"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "manager": {
+        "type": "http",
+        "scheme": "basic"
       }
     }
   }

@@ -14,17 +14,13 @@
 
 В корне проекта выполните `docker compose up`. Для пересборки после изменений используйте `docker compose up --build`.
 
-Откройте [Swagger UI](http://localhost:8080/docs), выберите GET /api/health и нажмите **Try it out → Execute**. Приложение выполняет SELECT 1. При доступной базе ответ будет `200 {"status":"ok"}`, при ошибке подключения — `503 {"status":"unavailable"}`. [Схема OpenAPI](http://localhost:8080/openapi.json) и файлы Swagger загружаются локально. Пока доступна только проверка соединения.
+Откройте [Swagger UI](http://localhost:8080/docs), выберите GET /api/health и нажмите **Try it out → Execute**. Приложение выполняет SELECT 1. При доступной базе ответ будет `200 {"status":"ok"}`, при ошибке подключения — `503 {"status":"unavailable"}`. [Схема OpenAPI](http://localhost:8080/openapi.json) и файлы Swagger загружаются локально. Для работы с клиентами нажмите Authorize. Локальные учётные записи — `anna` с паролем `demo-anna` и `ivan` с паролем `demo-ivan`. Собственные ANNA_PASSWORD и IVAN_PASSWORD задаются в .env до первого запуска миграций. Для демонстрации используйте только вымышленные контакты. HTTP Basic без TLS подходит только для локального запуска.
 
 HTTP-сервер PHP предназначен для локальной разработки. Если порт занят, задайте APP_PORT в .env. Для постоянного ключа Laravel укажите APP_KEY в .env, иначе при старте генерируется временный ключ. Пароль DB_PASSWORD меняйте до первого создания тома. PostgreSQL доступен внутри сети Compose по адресу db:5432. Команда `docker compose down` остановит сервис и сохранит данные в томе pgdata.
 
 [Ветки и ревью](docs/02-pipeline/branching.md) · [Исходники API](src/) · [Тесты](tests/)
 
-Для запуска тестов установите зависимости командой `composer install` на PHP 8.4 с pdo_pgsql, запустите Compose и выполните из корня проекта:
-
-```sh
-docker compose run --rm --no-deps -v ./vendor:/app/vendor:ro -v ./tests:/app/tests:ro app php vendor/bin/phpunit tests --do-not-cache-result
-```
+Для тестов нужны PHP 8.4 с pdo_pgsql, `composer install` и отдельная PostgreSQL с пустой базой `mini_crm_test`. Задайте APP_ENV=testing, DB_CONNECTION=pgsql, DB_DATABASE=mini_crm_test, DB_HOST, DB_USERNAME и DB_PASSWORD. Для тестовых менеджеров используется пароль test-password. Выполните `php artisan migrate --force` и `vendor/bin/phpunit tests`. В CI база создаётся заново для каждой проверки.
 
 ## Планирование
 

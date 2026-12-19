@@ -1,0 +1,29 @@
+<?php
+
+namespace App;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class ClientController
+{
+    public function index()
+    {
+        return DB::table('clients')->orderBy('id')->paginate(50);
+    }
+
+    public function show(int $id)
+    {
+        return response()->json(DB::table('clients')->find($id) ?? abort(404));
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate(['company' => 'required|string|max:150', 'name' => 'required|string|max:120', 'email' => 'required|string|email:rfc|max:254']);
+        $data['email'] = mb_strtolower(trim($data['email']));
+        $created = DB::table('clients')->insertOrIgnore($data);
+        $client = DB::table('clients')->where('email', $data['email'])->first();
+
+        return response()->json($client, $created ? 201 : 200)->header('Location', url('/api/clients/'.$client->id));
+    }
+}
