@@ -62,3 +62,5 @@ docker compose run --rm --no-deps -v ./vendor:/app/vendor:ro -v ./tests:/app/tes
 ## Структура
 
 В `docs/01-planning` лежат отчёты, входные данные, графики и протоколы вычислений. В `scripts` находятся PHP-инструменты, в `scripts/course` сохранены три исходных расчётных скрипта преподавателя. Пустые каталоги обозначают структуру из общего задания.
+
+[ЛР2. Как изменилось время CI](docs/02-pipeline/ci-optimization.md)
