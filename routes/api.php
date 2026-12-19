@@ -1,6 +1,7 @@
 <?php
 
 use App\ClientController;
+use App\DealController;
 use App\HealthController;
 use App\ManagerAuth;
 use Illuminate\Support\Facades\Route;
@@ -12,4 +13,7 @@ Route::middleware(ManagerAuth::class)->group(function () {
     Route::get('/clients', [ClientController::class, 'index']);
     Route::get('/clients/{id}', [ClientController::class, 'show']);
     Route::post('/clients', [ClientController::class, 'store']);
+    Route::get('/deals', [DealController::class, 'index']);
+    Route::get('/deals/{id}', [DealController::class, 'show']);
+    Route::post('/deals', [DealController::class, 'store']);
 });
