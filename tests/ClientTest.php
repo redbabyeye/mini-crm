@@ -19,6 +19,6 @@ final class ClientTest extends ApiCase
     public function test_access_and_required_fields(): void
     {
         $this->assertSame(401, $this->api('GET', 'clients', [], 'unknown')->getStatusCode());
-        $this->assertSame(422, $this->api('POST','clients',[])->getStatusCode());
+        $this->assertSame(422, $this->api('POST', 'clients', [])->getStatusCode());
     }
 }
