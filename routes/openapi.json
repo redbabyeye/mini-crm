@@ -327,6 +327,139 @@
           }
         }
       }
+    },
+    "/api/activities": {
+      "get": {
+        "summary": "Мои открытые дела",
+        "security": [
+          {
+            "manager": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Дела по сроку"
+          },
+          "401": {
+            "description": "Нужна авторизация"
+          }
+        }
+      },
+      "post": {
+        "summary": "Назначить себе дело",
+        "security": [
+          {
+            "manager": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Дело создано"
+          },
+          "401": {
+            "description": "Нужна авторизация"
+          },
+          "404": {
+            "description": "Сделка не найдена"
+          },
+          "422": {
+            "description": "Ошибка данных или сделка закрыта"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "deal_id",
+                  "title",
+                  "due_date"
+                ],
+                "properties": {
+                  "deal_id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "title": {
+                    "type": "string",
+                    "example": "Позвонить"
+                  },
+                  "due_date": {
+                    "type": "string",
+                    "example": "2030-01-01"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/activities/{id}": {
+      "get": {
+        "summary": "Моё дело",
+        "security": [
+          {
+            "manager": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Карточка дела"
+          },
+          "401": {
+            "description": "Нужна авторизация"
+          },
+          "404": {
+            "description": "Дело не найдено"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/api/activities/{id}/complete": {
+      "patch": {
+        "summary": "Завершить дело",
+        "security": [
+          {
+            "manager": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Выполнено"
+          },
+          "401": {
+            "description": "Нужна авторизация"
+          },
+          "404": {
+            "description": "Дело не найдено"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
     }
   },
   "components": {

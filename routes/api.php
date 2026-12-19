@@ -1,5 +1,6 @@
 <?php
 
+use App\ActivityController;
 use App\ClientController;
 use App\DealController;
 use App\HealthController;
@@ -18,4 +19,8 @@ Route::middleware(ManagerAuth::class)->group(function () {
     Route::get('/deals/{id}', [DealController::class, 'show']);
     Route::post('/deals', [DealController::class, 'store']);
     Route::patch('/deals/{id}/stage', StageController::class);
+    Route::get('/activities', [ActivityController::class, 'index']);
+    Route::post('/activities', [ActivityController::class, 'store']);
+    Route::get('/activities/{id}', [ActivityController::class, 'show']);
+    Route::patch('/activities/{id}/complete', [ActivityController::class, 'complete']);
 });
