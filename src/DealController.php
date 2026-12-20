@@ -16,7 +16,12 @@ class DealController
 
     public function show(int $id)
     {
-        return response()->json(DB::table('deals')->find($id) ?? abort(404));
+        return response()->json($this->findDeal($id));
+    }
+
+    private function findDeal(int $id): object
+    {
+        return DB::table('deals')->where('id', $id)->firstOrFail();
     }
 
     public function store(Request $request)
@@ -29,6 +34,6 @@ class DealController
         $data['manager_id'] = $request->attributes->get('manager_id');
         $id = DB::table('deals')->insertGetId($data);
 
-        return $this->show($id)->setStatusCode(201);
+        return response()->json($this->findDeal($id), 201);
     }
 }
