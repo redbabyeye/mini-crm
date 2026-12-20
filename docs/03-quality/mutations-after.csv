@@ -1,0 +1,6 @@
+mutation,result
+no_trim,killed
+no_lowercase,killed
+ascii_only,killed
+discard_phone_with_email,killed
+empty_result,killed
