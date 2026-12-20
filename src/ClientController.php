@@ -7,9 +7,16 @@ use Illuminate\Support\Facades\DB;
 
 class ClientController
 {
-    public function index()
+    public function index(Request $request)
     {
-        return DB::table('clients')->orderBy('id')->paginate(50);
+        $data = $request->validate(['q' => 'nullable|string|max:254']);
+        $query = DB::table('clients');
+        $term = trim($data['q'] ?? '');
+        if ($term !== '') {
+            $query->whereRaw('strpos(lower(company), lower(?)) > 0 OR strpos(email, lower(?)) > 0', [$term, $term]);
+        }
+
+        return $query->orderBy('id')->paginate(50)->withQueryString();
     }
 
     public function show(int $id)
