@@ -10,9 +10,9 @@ class ClientController
 {
     public function index(Request $request)
     {
-        $data = $request->validate(['q' => 'nullable|string|max:254']);
+        $request->validate(['q' => 'nullable|string|max:254']);
         $query = DB::table('clients');
-        $term = trim($data['q'] ?? '');
+        $term = $request->string('q')->trim()->toString();
         if ($term !== '') {
             $query->whereRaw('strpos(lower(company), lower(?)) > 0 OR strpos(email, lower(?)) > 0', [$term, $term]);
         }
@@ -36,9 +36,7 @@ class ClientController
             'email' => 'required_without:phone|string|email:rfc|max:254',
             'phone' => ['required_without:email', 'string', 'max:32', 'regex:/^\+?(?:[ ()-]*[0-9]){7,15}$/'],
         ]);
-        if (isset($data['email'])) {
-            $data['email'] = mb_strtolower(trim($data['email']));
-        }
+        $data = ContactData::normalize($data);
         try {
             DB::transaction(fn () => DB::table('clients')->where('id', $id)->update($data));
         } catch (UniqueConstraintViolationException) {
@@ -51,7 +49,7 @@ class ClientController
     public function store(Request $request)
     {
         $data = $request->validate(['company' => 'required|string|max:150', 'name' => 'required|string|max:120', 'email' => 'required|string|email:rfc|max:254']);
-        $data['email'] = mb_strtolower(trim($data['email']));
+        $data = ContactData::normalize($data);
         $created = DB::table('clients')->insertOrIgnore($data);
         $client = DB::table('clients')->where('email', $data['email'])->first();
 
