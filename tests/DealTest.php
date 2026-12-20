@@ -19,6 +19,11 @@ final class DealTest extends ApiCase
         $this->assertSame($item->id, $this->api('GET', 'deals')->getData()->data[0]->id);
     }
 
+    public function test_missing_deal_returns_not_found(): void
+    {
+        $this->assertSame(404, $this->api('GET', 'deals/0')->getStatusCode());
+    }
+
     public function test_invalid_amount_is_rejected(): void
     {
         $client = $this->api('POST', 'clients', $this->client())->getData();
