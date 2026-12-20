@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="490" viewBox="0 0 740 490">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" fill="#20354b" font-size="15">
+<text x="20" y="26">Сумма цикломатической сложности функций файла</text>
+<path d="M56 425h650" stroke="#dce4ec"/>
+<text x="25" y="430">0</text>
+<path d="M56 395h650" stroke="#dce4ec"/>
+<text x="25" y="400">1</text>
+<path d="M56 365h650" stroke="#dce4ec"/>
+<text x="25" y="370">2</text>
+<path d="M56 335h650" stroke="#dce4ec"/>
+<text x="25" y="340">3</text>
+<path d="M56 305h650" stroke="#dce4ec"/>
+<text x="25" y="310">4</text>
+<path d="M56 275h650" stroke="#dce4ec"/>
+<text x="25" y="280">5</text>
+<path d="M56 245h650" stroke="#dce4ec"/>
+<text x="25" y="250">6</text>
+<path d="M56 215h650" stroke="#dce4ec"/>
+<text x="25" y="220">7</text>
+<path d="M56 185h650" stroke="#dce4ec"/>
+<text x="25" y="190">8</text>
+<path d="M56 155h650" stroke="#dce4ec"/>
+<text x="25" y="160">9</text>
+<path d="M56 125h650" stroke="#dce4ec"/>
+<text x="25" y="130">10</text>
+<path d="M56 95h650" stroke="#dce4ec"/>
+<text x="25" y="100">11</text>
+<path d="M56 65h650" stroke="#dce4ec"/>
+<text x="25" y="70">12</text>
+<path d="M145 55v370" stroke="#dce4ec"/>
+<text x="141" y="449">1</text>
+<path d="M290 55v370" stroke="#dce4ec"/>
+<text x="286" y="449">2</text>
+<path d="M435 55v370" stroke="#dce4ec"/>
+<text x="431" y="449">3</text>
+<path d="M580 55v370" stroke="#dce4ec"/>
+<text x="576" y="449">4</text>
+<text x="264" y="477">Коммиты без слияний</text>
+<circle cx="145" cy="155" r="6" fill="#08776d"/>
+<text x="157" y="160">ActivityController</text>
+<circle cx="580" cy="65" r="6" fill="#c2410c"/>
+<text x="448" y="70">ClientController</text>
+<circle cx="290" cy="275" r="6" fill="#c2410c"/>
+<text x="302" y="280">DealController</text>
+<circle cx="145" cy="365" r="6" fill="#08776d"/>
+<text x="157" y="370">HealthController</text>
+<circle cx="145" cy="335" r="6" fill="#08776d"/>
+<text x="157" y="340">ManagerAuth</text>
+<circle cx="145" cy="395" r="6" fill="#08776d"/>
+<text x="157" y="400">NoteController, SalesController</text>
+<circle cx="145" cy="245" r="6" fill="#08776d"/>
+<text x="157" y="250">StageController</text>
+</g></svg>

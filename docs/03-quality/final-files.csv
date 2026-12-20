@@ -1,0 +1,10 @@
+file,lines,changes,sum_cc,max_cc,score
+ActivityController,42,1,9,3,9
+ClientController,48,5,9,3,45
+ContactData,12,1,2,2,2
+DealController,31,3,4,1,12
+HealthController,17,1,2,2,2
+ManagerAuth,17,1,3,3,3
+NoteController,16,1,1,1,1
+SalesController,24,1,1,1,1
+StageController,29,1,6,6,6

@@ -1,0 +1,40 @@
+Aggregate  (cost=500.83..500.84 rows=1 width=16) (actual time=2.476..2.477 rows=1 loops=1)
+  Buffers: shared hit=1 read=66
+  ->  Index Only Scan using deals_won_closed on deals  (cost=0.42..439.15 rows=12336 width=4) (actual time=0.074..1.796 rows=16416 loops=1)
+        Index Cond: ((closed_at >= '2026-05-31 21:00:00+00'::timestamp with time zone) AND (closed_at < '2026-06-30 21:00:00+00'::timestamp with time zone))
+        Heap Fetches: 0
+        Buffers: shared hit=1 read=66
+Planning:
+  Buffers: shared hit=107 read=1
+Planning Time: 1.023 ms
+Execution Time: 2.539 ms
+Aggregate  (cost=500.83..500.84 rows=1 width=16) (actual time=1.886..1.887 rows=1 loops=1)
+  Buffers: shared hit=67
+  ->  Index Only Scan using deals_won_closed on deals  (cost=0.42..439.15 rows=12336 width=4) (actual time=0.051..1.206 rows=16416 loops=1)
+        Index Cond: ((closed_at >= '2026-05-31 21:00:00+00'::timestamp with time zone) AND (closed_at < '2026-06-30 21:00:00+00'::timestamp with time zone))
+        Heap Fetches: 0
+        Buffers: shared hit=67
+Planning:
+  Buffers: shared hit=108
+Planning Time: 0.980 ms
+Execution Time: 1.946 ms
+Aggregate  (cost=500.83..500.84 rows=1 width=16) (actual time=1.892..1.892 rows=1 loops=1)
+  Buffers: shared hit=67
+  ->  Index Only Scan using deals_won_closed on deals  (cost=0.42..439.15 rows=12336 width=4) (actual time=0.050..1.174 rows=16416 loops=1)
+        Index Cond: ((closed_at >= '2026-05-31 21:00:00+00'::timestamp with time zone) AND (closed_at < '2026-06-30 21:00:00+00'::timestamp with time zone))
+        Heap Fetches: 0
+        Buffers: shared hit=67
+Planning:
+  Buffers: shared hit=108
+Planning Time: 0.960 ms
+Execution Time: 1.952 ms
+Aggregate  (cost=500.83..500.84 rows=1 width=16) (actual time=1.877..1.877 rows=1 loops=1)
+  Buffers: shared hit=67
+  ->  Index Only Scan using deals_won_closed on deals  (cost=0.42..439.15 rows=12336 width=4) (actual time=0.052..1.173 rows=16416 loops=1)
+        Index Cond: ((closed_at >= '2026-05-31 21:00:00+00'::timestamp with time zone) AND (closed_at < '2026-06-30 21:00:00+00'::timestamp with time zone))
+        Heap Fetches: 0
+        Buffers: shared hit=67
+Planning:
+  Buffers: shared hit=108
+Planning Time: 0.984 ms
+Execution Time: 1.942 ms
