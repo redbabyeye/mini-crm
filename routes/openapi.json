@@ -62,7 +62,18 @@
           "401": {
             "description": "Нужна авторизация"
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "description": "Часть названия компании или почты",
+            "schema": {
+              "type": "string",
+              "example": "сос"
+            },
+            "in": "query"
+          }
+        ]
       },
       "post": {
         "summary": "Добавить клиента",
