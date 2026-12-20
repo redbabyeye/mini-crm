@@ -16,6 +16,7 @@ Route::pattern('id', '[0-9]+');
 Route::middleware(ManagerAuth::class)->group(function () {
     Route::get('/clients', [ClientController::class, 'index']);
     Route::get('/clients/{id}', [ClientController::class, 'show']);
+    Route::patch('/clients/{id}', [ClientController::class, 'update']);
     Route::post('/clients', [ClientController::class, 'store']);
     Route::get('/deals', [DealController::class, 'index']);
     Route::get('/deals/{id}', [DealController::class, 'show']);

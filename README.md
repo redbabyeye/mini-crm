@@ -51,7 +51,7 @@ HTTP-сервер PHP предназначен для локальной раз�
 
 [Инструкция для пары](docs/01-planning/github.md) · [Таблица полей для доски](docs/01-planning/data/board.csv) · [Повтор расчётов](docs/01-planning/reproduce.md).
 
-[Первый выпуск](https://github.com/redbabyeye/mini-crm/issues?q=is%3Aissue+label%3AMVP) и [отложенные истории](https://github.com/redbabyeye/mini-crm/issues?q=is%3Aissue+label%3ALater) разделены метками. Номер истории в бэклоге сохраняется при переносе в Issues. В API реализованы US01–US04.
+[Первый выпуск](https://github.com/redbabyeye/mini-crm/issues?q=is%3Aissue+label%3AMVP) и [отложенные истории](https://github.com/redbabyeye/mini-crm/issues?q=is%3Aissue+label%3ALater) разделены метками. Номер истории в бэклоге сохраняется при переносе в Issues. В API реализованы US01–US08.
 
 После взаимной проверки принятую версию отмечаем тегом `lab1` в [списке тегов](https://github.com/redbabyeye/mini-crm/tags).
 
@@ -64,6 +64,10 @@ HTTP-сервер PHP предназначен для локальной раз�
 3. Пока сделка открыта, создайте звонок через `POST /api/activities`. Укажите `deal_id` и дату в формате ГГГГ-ММ-ДД. В `GET /api/activities` будет ссылка на сделку.
 4. Выполните `PATCH /api/activities/{id}/complete`. Звонок исчезнет из списка, а `GET /api/activities/{id}` покажет время выполнения.
 5. Через `PATCH /api/deals/{id}/stage` отправьте negotiation с версией 1, затем won с версией 2. Проверьте `GET /api/deals?stage=won`. Повторная отправка версии 2 вернёт 409.
+
+## Как проверить US05–US08 в Swagger
+
+В разделе «Клиенты» добавьте заметку через POST /api/clients/{id}/notes, откройте карточку и проверьте автора. В списке клиентов укажите часть названия в q. Через PATCH /api/clients/{id} измените телефон или email. В разделе «Отчёты» задайте даты from и to для GET /api/sales. Учитываются выигранные сделки за оба граничных дня по Москве.
 
 ## Структура
 
