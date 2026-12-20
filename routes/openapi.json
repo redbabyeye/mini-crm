@@ -525,6 +525,66 @@
           }
         }
       }
+    },
+    "/api/sales": {
+      "get": {
+        "summary": "Выигранные сделки за период по Москве",
+        "security": [
+          {
+            "manager": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Количество и сумма в рублях",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "total": {
+                      "type": "integer",
+                      "example": 79000
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нужна авторизация"
+          },
+          "422": {
+            "description": "Укажите корректные границы периода"
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "example": "2026-06-01"
+            },
+            "in": "query"
+          },
+          {
+            "name": "to",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "example": "2026-06-30"
+            },
+            "in": "query"
+          }
+        ]
+      }
     }
   },
   "components": {
