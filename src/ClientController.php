@@ -14,7 +14,12 @@ class ClientController
 
     public function show(int $id)
     {
-        return response()->json(DB::table('clients')->find($id) ?? abort(404));
+        $client = DB::table('clients')->find($id) ?? abort(404);
+        $client->notes = DB::table('notes')->join('managers', 'managers.id', '=', 'notes.manager_id')
+            ->where('client_id', $id)->orderByDesc('notes.created_at')->orderByDesc('notes.id')
+            ->get(['notes.id', 'body', 'created_at', 'login as author']);
+
+        return response()->json($client);
     }
 
     public function store(Request $request)

@@ -460,6 +460,60 @@
           }
         ]
       }
+    },
+    "/api/clients/{id}/notes": {
+      "post": {
+        "summary": "Добавить заметку в карточку клиента",
+        "security": [
+          {
+            "manager": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Запись сохранена"
+          },
+          "401": {
+            "description": "Нужна авторизация"
+          },
+          "404": {
+            "description": "Клиент не найден"
+          },
+          "422": {
+            "description": "Проверьте текст"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "body"
+                ],
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "example": "Смета до пятницы"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
