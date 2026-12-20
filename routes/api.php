@@ -5,6 +5,7 @@ use App\ClientController;
 use App\DealController;
 use App\HealthController;
 use App\ManagerAuth;
+use App\NoteController;
 use App\StageController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,4 +24,5 @@ Route::middleware(ManagerAuth::class)->group(function () {
     Route::post('/activities', [ActivityController::class, 'store']);
     Route::get('/activities/{id}', [ActivityController::class, 'show']);
     Route::patch('/activities/{id}/complete', [ActivityController::class, 'complete']);
+    Route::post('/clients/{id}/notes', NoteController::class);
 });
