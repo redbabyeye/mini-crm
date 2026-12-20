@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Mini CRM",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "paths": {
     "/api/health": {
@@ -73,6 +73,9 @@
             },
             "in": "query"
           }
+        ],
+        "tags": [
+          "Клиенты"
         ]
       },
       "post": {
@@ -124,7 +127,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Клиенты"
+        ]
       }
     },
     "/api/clients/{id}": {
@@ -156,6 +162,69 @@
               "minimum": 1
             }
           }
+        ],
+        "tags": [
+          "Клиенты"
+        ]
+      },
+      "patch": {
+        "summary": "Изменить почту или телефон",
+        "security": [
+          {
+            "manager": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Карточка обновлена"
+          },
+          "401": {
+            "description": "Нужна авторизация"
+          },
+          "404": {
+            "description": "Клиент не найден"
+          },
+          "409": {
+            "description": "Почта занята"
+          },
+          "422": {
+            "description": "Проверьте контакты"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "new@example.com"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "example": "+7 999 123-45-67"
+                  }
+                },
+                "minProperties": 1
+              }
+            }
+          }
+        },
+        "tags": [
+          "Клиенты"
         ]
       }
     },
@@ -189,6 +258,9 @@
               ]
             }
           }
+        ],
+        "tags": [
+          "Сделки"
         ]
       },
       "post": {
@@ -237,7 +309,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Сделки"
+        ]
       }
     },
     "/api/deals/{id}": {
@@ -269,6 +344,9 @@
               "minimum": 1
             }
           }
+        ],
+        "tags": [
+          "Сделки"
         ]
       }
     },
@@ -336,7 +414,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Сделки"
+        ]
       }
     },
     "/api/activities": {
@@ -354,7 +435,10 @@
           "401": {
             "description": "Нужна авторизация"
           }
-        }
+        },
+        "tags": [
+          "Мои дела"
+        ]
       },
       "post": {
         "summary": "Назначить себе дело",
@@ -405,7 +489,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Мои дела"
+        ]
       }
     },
     "/api/activities/{id}": {
@@ -437,6 +524,9 @@
               "minimum": 1
             }
           }
+        ],
+        "tags": [
+          "Мои дела"
         ]
       }
     },
@@ -469,6 +559,9 @@
               "minimum": 1
             }
           }
+        ],
+        "tags": [
+          "Мои дела"
         ]
       }
     },
@@ -523,7 +616,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Клиенты"
+        ]
       }
     },
     "/api/sales": {
@@ -583,6 +679,9 @@
             },
             "in": "query"
           }
+        ],
+        "tags": [
+          "Отчёты"
         ]
       }
     }

@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -27,6 +28,24 @@ class ClientController
             ->get(['notes.id', 'body', 'created_at', 'login as author']);
 
         return response()->json($client);
+    }
+
+    public function update(Request $request, int $id)
+    {
+        $data = $request->validate([
+            'email' => 'required_without:phone|string|email:rfc|max:254',
+            'phone' => ['required_without:email', 'string', 'max:32', 'regex:/^\+?(?:[ ()-]*[0-9]){7,15}$/'],
+        ]);
+        if (isset($data['email'])) {
+            $data['email'] = mb_strtolower(trim($data['email']));
+        }
+        try {
+            DB::transaction(fn () => DB::table('clients')->where('id', $id)->update($data));
+        } catch (UniqueConstraintViolationException) {
+            return response()->json(['message' => 'Эта почта уже занята'], 409);
+        }
+
+        return $this->show($id);
     }
 
     public function store(Request $request)
