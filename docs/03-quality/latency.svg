@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="150" viewBox="0 0 600 150">
+<rect width="100%" height="100%" fill="white"/>
+<text x="12" y="24" font-family="sans-serif" font-size="16">Время ответа p95, мс · меньше лучше</text>
+<rect x="76" y="44" width="409.99999999999994" height="30" fill="#475569"/>
+<text x="12" y="65" font-family="sans-serif">До</text>
+<text x="493.99999999999994" y="65" font-family="sans-serif">238.7</text>
+<rect x="76" y="96" width="359.44277618697225" height="30" fill="#08776d"/>
+<text x="12" y="117" font-family="sans-serif">После</text>
+<text x="443.44277618697225" y="117" font-family="sans-serif">209.2</text>
+</svg>

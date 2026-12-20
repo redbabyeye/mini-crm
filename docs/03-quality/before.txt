@@ -1,0 +1,64 @@
+Finalize Aggregate  (cost=19683.86..19683.87 rows=1 width=16) (actual time=27.153..31.965 rows=1 loops=1)
+  Buffers: shared hit=11362
+  ->  Gather  (cost=19683.64..19683.85 rows=2 width=16) (actual time=26.981..31.959 rows=3 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=11362
+        ->  Partial Aggregate  (cost=18683.64..18683.65 rows=1 width=16) (actual time=22.632..22.633 rows=1 loops=3)
+              Buffers: shared hit=11362
+              ->  Parallel Seq Scan on deals  (cost=0.00..18653.67 rows=5995 width=4) (actual time=0.057..22.333 rows=5472 loops=3)
+                    Filter: ((closed_at >= '2026-05-31 21:00:00+00'::timestamp with time zone) AND (closed_at < '2026-06-30 21:00:00+00'::timestamp with time zone) AND (stage = 'won'::text))
+                    Rows Removed by Filter: 327861
+                    Buffers: shared hit=11362
+Planning:
+  Buffers: shared hit=83
+Planning Time: 0.759 ms
+Execution Time: 32.096 ms
+Finalize Aggregate  (cost=19683.86..19683.87 rows=1 width=16) (actual time=26.238..31.241 rows=1 loops=1)
+  Buffers: shared hit=11362
+  ->  Gather  (cost=19683.64..19683.85 rows=2 width=16) (actual time=26.060..31.235 rows=3 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=11362
+        ->  Partial Aggregate  (cost=18683.64..18683.65 rows=1 width=16) (actual time=21.939..21.940 rows=1 loops=3)
+              Buffers: shared hit=11362
+              ->  Parallel Seq Scan on deals  (cost=0.00..18653.67 rows=5995 width=4) (actual time=0.050..21.681 rows=5472 loops=3)
+                    Filter: ((closed_at >= '2026-05-31 21:00:00+00'::timestamp with time zone) AND (closed_at < '2026-06-30 21:00:00+00'::timestamp with time zone) AND (stage = 'won'::text))
+                    Rows Removed by Filter: 327861
+                    Buffers: shared hit=11362
+Planning:
+  Buffers: shared hit=83
+Planning Time: 0.849 ms
+Execution Time: 31.373 ms
+Finalize Aggregate  (cost=19683.86..19683.87 rows=1 width=16) (actual time=28.123..33.210 rows=1 loops=1)
+  Buffers: shared hit=11362
+  ->  Gather  (cost=19683.64..19683.85 rows=2 width=16) (actual time=27.857..33.203 rows=3 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=11362
+        ->  Partial Aggregate  (cost=18683.64..18683.65 rows=1 width=16) (actual time=23.670..23.671 rows=1 loops=3)
+              Buffers: shared hit=11362
+              ->  Parallel Seq Scan on deals  (cost=0.00..18653.67 rows=5995 width=4) (actual time=0.079..23.400 rows=5472 loops=3)
+                    Filter: ((closed_at >= '2026-05-31 21:00:00+00'::timestamp with time zone) AND (closed_at < '2026-06-30 21:00:00+00'::timestamp with time zone) AND (stage = 'won'::text))
+                    Rows Removed by Filter: 327861
+                    Buffers: shared hit=11362
+Planning:
+  Buffers: shared hit=83
+Planning Time: 0.755 ms
+Execution Time: 33.374 ms
+Finalize Aggregate  (cost=19683.86..19683.87 rows=1 width=16) (actual time=27.269..32.110 rows=1 loops=1)
+  Buffers: shared hit=11362
+  ->  Gather  (cost=19683.64..19683.85 rows=2 width=16) (actual time=27.090..32.103 rows=3 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=11362
+        ->  Partial Aggregate  (cost=18683.64..18683.65 rows=1 width=16) (actual time=22.674..22.675 rows=1 loops=3)
+              Buffers: shared hit=11362
+              ->  Parallel Seq Scan on deals  (cost=0.00..18653.67 rows=5995 width=4) (actual time=0.068..22.403 rows=5472 loops=3)
+                    Filter: ((closed_at >= '2026-05-31 21:00:00+00'::timestamp with time zone) AND (closed_at < '2026-06-30 21:00:00+00'::timestamp with time zone) AND (stage = 'won'::text))
+                    Rows Removed by Filter: 327861
+                    Buffers: shared hit=11362
+Planning:
+  Buffers: shared hit=83
+Planning Time: 0.772 ms
+Execution Time: 32.236 ms
