@@ -35,11 +35,13 @@ jobs:
       CACHE_STORE: array
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
           extensions: pdo_pgsql, mbstring, dom, zip
-          coverage: none
+          coverage: pcov
           tools: composer:v2
       - name: Composer cache directory
         id: composer
@@ -60,8 +62,24 @@ jobs:
           vendor/bin/pint --test src tests database bootstrap/app.php bootstrap/providers.php public/index.php routes artisan
       - name: Migrate test database
         run: php artisan migrate --force
-      - name: PHPUnit
-        run: vendor/bin/phpunit tests --fail-on-risky --fail-on-empty-test-suite --fail-on-skipped
+      - name: Static analysis and dependencies
+        run: |
+          vendor/bin/phpstan analyse src --level=5 --memory-limit=512M --no-progress
+          composer audit --locked
+      - name: PHPUnit with coverage
+        run: |
+          mkdir -p reports
+          php -d pcov.directory="$PWD/src" vendor/bin/phpunit tests --fail-on-risky --fail-on-empty-test-suite --fail-on-skipped --coverage-filter src --coverage-clover reports/coverage.xml --coverage-text --coverage-html reports/html
+      - name: Quality gate
+        run: |
+          python3 -m pip install lizard==1.17.31
+          python3 scripts/quality.py reports/coverage.xml reports/quality
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality
+          path: reports/
+          retention-days: 30
 
   image:
     runs-on: ubuntu-latest
